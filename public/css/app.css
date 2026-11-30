@@ -2,61 +2,7 @@
    Bagian awal file ini: tata letak dasar tiap halaman (menu, keranjang, pesanan, antrean, admin).
    Bagian TEMA di bawah: warna, huruf, dan gaya majalah editorial yang menimpa nilai dasar ini. */
 
-:root {
-    --kk-display: system-ui, sans-serif;
-    --kk-aren: #8a4b14;
-    --kk-foam: #f7f2ed;
-    --kk-line: #e6dcd2;
-    --bs-body-color: #2b1e17;
-    --kk-brown: #6b4e3d;
-    --kk-brown-dark: #4b3024;
-    --kk-cream: #f3ebe1;
-    --bs-primary: #6b4e3d;
-    --bs-primary-rgb: 107, 78, 61;
-    --bs-link-color: #6b4e3d;
-    --bs-link-color-rgb: 107, 78, 61;
-    --bs-link-hover-color: #4b3024;
-    --bs-link-hover-color-rgb: 75, 48, 36;
-}
-
-body {
-    background-color: #fff;
-}
-
-.kk-navbar {
-    background-color: var(--kk-brown-dark);
-}
-
-.btn-primary {
-    --bs-btn-bg: var(--kk-brown);
-    --bs-btn-border-color: var(--kk-brown);
-    --bs-btn-hover-bg: var(--kk-brown-dark);
-    --bs-btn-hover-border-color: var(--kk-brown-dark);
-    --bs-btn-active-bg: var(--kk-brown-dark);
-    --bs-btn-active-border-color: var(--kk-brown-dark);
-    --bs-btn-disabled-bg: var(--kk-brown);
-    --bs-btn-disabled-border-color: var(--kk-brown);
-}
-
-.btn-outline-primary {
-    --bs-btn-color: var(--kk-brown);
-    --bs-btn-border-color: var(--kk-brown);
-    --bs-btn-hover-bg: var(--kk-brown);
-    --bs-btn-hover-border-color: var(--kk-brown);
-    --bs-btn-active-bg: var(--kk-brown-dark);
-    --bs-btn-active-border-color: var(--kk-brown-dark);
-}
-
-.kk-lead {
-    max-width: 36rem;
-}
-
-/* Fokus selalu terlihat dan target sentuh minimal 24 x 24 px (WCAG 2.2 SC 2.4.7 dan 2.5.8). */
-:focus-visible {
-    outline: 3px solid var(--kk-brown);
-    outline-offset: 2px;
-}
-
+/* Target sentuh minimal 24 x 24 px (WCAG 2.2 SC 2.5.8). */
 .btn,
 .nav-link {
     min-height: 24px;
@@ -75,17 +21,6 @@ body {
     margin-top: 0.125em;
 }
 
-/* Kontras tautan navbar di atas latar cokelat tua (WCAG 2.2 SC 1.4.3). */
-.kk-navbar .nav-link,
-.kk-navbar .navbar-text {
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.kk-navbar .nav-link:hover,
-.kk-navbar .nav-link.active {
-    color: #fff;
-}
-
 /* Judul, merek, dan harga memakai huruf judul (--kk-display, diatur di bagian TEMA). */
 h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     font-family: var(--kk-display);
@@ -93,9 +28,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 }
 
 .kk-price {
-    font-weight: 650;
     font-variant-numeric: tabular-nums;
-    color: var(--kk-aren);
 }
 
 /* Katalog */
@@ -107,10 +40,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 
 .kk-cat-nav {
     position: sticky;
-    top: 0;
     z-index: 10;
-    background: #fff;
-    border-bottom: 1px solid var(--kk-line);
     overflow-x: auto;
     scrollbar-width: thin;
 }
@@ -124,40 +54,25 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     color: var(--bs-body-color);
 }
 
-.kk-cat-nav .nav-link.active {
-    background-color: var(--kk-brown);
-}
-
-.kk-section {
-    scroll-margin-top: 4rem;
-}
-
 .kk-section-title {
     display: flex;
     align-items: baseline;
     gap: 0.75rem;
-    font-size: clamp(1.5rem, 3.5vw, 2.125rem);
-    font-weight: 700;
 }
 
 .kk-section-title::after {
     content: "";
     flex: 1;
-    border-bottom: 2px solid var(--kk-line);
     transform: translateY(-0.3em);
 }
 
 .kk-section-title small {
-    font-family: var(--bs-body-font-family);
     font-size: 0.875rem;
     font-weight: 400;
     color: var(--bs-secondary-color);
-    letter-spacing: 0;
 }
 
 .kk-product {
-    border-color: var(--kk-line);
-    border-radius: 0.875rem;
     overflow: hidden;
 }
 
@@ -165,13 +80,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     aspect-ratio: 3 / 2;
     height: auto;
     object-fit: cover;
-    background: var(--kk-foam);
-    border-radius: 0;
-}
-
-.kk-product .card-title {
-    font-size: 1.0625rem;
-    font-weight: 650;
 }
 
 .kk-product .card-text {
@@ -192,8 +100,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 
 .kk-habis-badge {
     position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
 }
 
 /* Modal kustomisasi: pilihan berupa tombol toggle (btn-check) agar mudah disentuh. */
@@ -207,26 +113,12 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     font-family: var(--kk-display);
     font-size: 1.0625rem;
     font-weight: 650;
-    margin-bottom: 0.125rem;
 }
 
 .kk-choice {
-    --bs-btn-color: var(--bs-body-color);
-    --bs-btn-border-color: var(--kk-line);
-    --bs-btn-hover-bg: var(--kk-foam);
-    --bs-btn-hover-border-color: var(--kk-brown);
-    --bs-btn-hover-color: var(--bs-body-color);
-    --bs-btn-active-bg: var(--kk-brown);
-    --bs-btn-active-color: #fff;
-    --bs-btn-active-border-color: var(--kk-brown);
     --bs-btn-disabled-color: var(--bs-secondary-color);
     --bs-btn-disabled-border-color: var(--kk-line);
-    border-radius: 999px;
     min-height: 2.5rem;
-}
-
-.btn-check:checked + .kk-choice .kk-delta {
-    color: rgba(255, 255, 255, 0.85);
 }
 
 .btn-check:disabled + .kk-choice {
@@ -243,7 +135,7 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 }
 
 .btn-check:focus-visible + .kk-choice {
-    outline: 3px solid var(--kk-brown);
+    outline: 3px solid var(--kk-ink);
     outline-offset: 2px;
 }
 
@@ -255,7 +147,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 /* Keranjang */
 .kk-cart-summary {
     position: sticky;
-    top: 1rem;
     border-color: var(--kk-line);
 }
 
@@ -264,16 +155,8 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 }
 
 /* Halaman pesanan: kode pesanan seperti tiket yang ditunjukkan ke kasir. */
-.kk-ticket {
-    padding: 1.5rem 1rem;
-    border: 2px dashed var(--kk-brown);
-    border-radius: 1rem;
-    background: var(--kk-foam);
-}
-
 .kk-code {
     letter-spacing: 0.18em;
-    color: var(--kk-brown-dark);
     overflow-wrap: anywhere;
 }
 
@@ -296,8 +179,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     place-items: center;
     width: 1.75rem;
     height: 1.75rem;
-    border-radius: 50%;
-    border: 2px solid var(--kk-line);
     font-size: 0.875rem;
     font-weight: 600;
 }
@@ -308,19 +189,11 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 
 .kk-steps li.is-done::before {
     content: "\2713";
-    border-color: var(--kk-brown);
-    background: var(--kk-brown);
-    color: #fff;
 }
 
 .kk-steps li.is-current {
     color: var(--bs-body-color);
     font-weight: 650;
-}
-
-.kk-steps li.is-current::before {
-    border-color: var(--kk-brown);
-    color: var(--kk-brown);
 }
 
 .kk-qris {
@@ -334,27 +207,11 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     letter-spacing: 0.2em;
 }
 
-.form-check-input:checked {
-    background-color: var(--kk-brown);
-    border-color: var(--kk-brown);
-}
-
-.form-check-input:focus,
-.form-control:focus {
-    border-color: #a3836f;
-    box-shadow: 0 0 0 0.25rem rgba(107, 78, 61, 0.2);
-}
-
 /* Antrean barista */
 .kk-col-title {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-}
-
-.kk-order-card {
-    border-color: var(--kk-line);
-    border-left: 4px solid var(--kk-brown);
 }
 
 .kk-order-card.is-new {
@@ -363,11 +220,9 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 }
 
 .kk-order-code {
-    font-family: var(--bs-font-monospace);
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: var(--kk-brown-dark);
 }
 
 .kk-order-item + .kk-order-item {
@@ -375,19 +230,13 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 }
 
 .kk-note {
-    background: #fff3cd;
     padding: 0 0.25rem;
-    border-radius: 0.25rem;
     display: inline-block;
 }
 
 /* Panel admin */
 .kk-form {
     max-width: 44rem;
-}
-
-.kk-stat {
-    border-color: var(--kk-line);
 }
 
 .kk-inline-field .form-label {
@@ -416,10 +265,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 
 /* Ponsel: tombol keranjang di navbar dan target sentuh minimal 44 px untuk aksi utama. */
 .kk-cart-mobile {
-    --bs-btn-color: #fff;
-    --bs-btn-border-color: rgba(255, 255, 255, 0.35);
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-border-color: #fff;
     min-height: 44px;
     display: inline-flex;
     align-items: center;
@@ -496,7 +341,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
 /* ---------- 1. Warna, huruf, dan ukuran ---------- */
 .kk-theme {
     --kk-ink: #141110;          /* hitam pekat: teks, garis, tombol */
-    --kk-ink-soft: #2c2724;
     --kk-muted: #6b625b;        /* teks keterangan */
     --kk-paper: #f3f0ea;        /* putih tulang: latar */
     --kk-paper-2: #e8e3da;      /* blok abu hangat */
@@ -511,13 +355,6 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .navbar-brand, .kk-price {
     --kk-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     --kk-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
     --kk-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-    /* Warna lama dipetakan ke tema baru, jadi aturan dasar di atas ikut menyesuaikan */
-    --kk-brown: var(--kk-ink);
-    --kk-brown-dark: var(--kk-ink);
-    --kk-aren: var(--kk-ink);
-    --kk-foam: var(--kk-paper-2);
-    --kk-cream: var(--kk-paper);
 
     /* Variabel Bootstrap */
     --bs-body-font-family: var(--kk-sans);
@@ -810,8 +647,7 @@ html:has(> body.kk-theme) {
     --bs-btn-font-size: 0.6875rem;
 }
 
-.kk-theme .btn-primary,
-.kk-theme .btn-dark {
+.kk-theme .btn-primary {
     --bs-btn-color: var(--kk-paper);
     --bs-btn-bg: var(--kk-ink);
     --bs-btn-border-color: var(--kk-ink);
@@ -827,10 +663,7 @@ html:has(> body.kk-theme) {
 }
 
 .kk-theme .btn-outline-primary,
-.kk-theme .btn-outline-secondary,
-.kk-theme .btn-outline-dark,
-.kk-theme .btn-light,
-.kk-theme .btn-secondary {
+.kk-theme .btn-outline-secondary {
     --bs-btn-color: var(--kk-ink);
     --bs-btn-bg: transparent;
     --bs-btn-border-color: var(--kk-ink);
@@ -895,12 +728,6 @@ html:has(> body.kk-theme) {
     min-height: 6rem;
 }
 
-.kk-theme .form-control-sm,
-.kk-theme .form-select-sm {
-    min-height: 2.25rem;
-    padding-block: 0.3rem;
-}
-
 .kk-theme .form-control::placeholder {
     color: rgba(20, 17, 16, 0.38);
 }
@@ -960,14 +787,6 @@ html:has(> body.kk-theme) {
     border-radius: 0;
 }
 
-.kk-theme .input-group-text {
-    border: 1px solid var(--kk-ink);
-    border-radius: 0;
-    background: var(--kk-paper-2);
-    font-family: var(--kk-mono);
-    font-size: 0.8125rem;
-}
-
 /* Kartu: kotak tipis tanpa bayangan */
 .kk-theme .card {
     --bs-card-bg: var(--kk-card);
@@ -976,18 +795,6 @@ html:has(> body.kk-theme) {
     --bs-card-inner-border-radius: 0;
     --bs-card-cap-bg: var(--kk-paper-2);
     box-shadow: none;
-}
-
-.kk-theme .card.shadow-sm {
-    box-shadow: none !important;
-}
-
-.kk-theme .card-header {
-    border-bottom: 1px solid var(--kk-ink);
-    font-family: var(--kk-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .kk-theme a.card {
@@ -1167,18 +974,6 @@ html:has(> body.kk-theme) {
     color: var(--kk-paper);
 }
 
-.kk-theme .nav-tabs {
-    --bs-nav-tabs-border-color: var(--kk-ink);
-    --bs-nav-tabs-border-radius: 0;
-    --bs-nav-tabs-link-active-bg: var(--kk-card);
-    --bs-nav-tabs-link-active-border-color: var(--kk-ink) var(--kk-ink) var(--kk-card);
-}
-
-.kk-theme .nav-tabs .nav-link {
-    color: var(--kk-ink);
-    font-weight: 700;
-}
-
 /* Halaman (pagination) */
 .kk-theme .pagination {
     --bs-pagination-color: var(--kk-ink);
@@ -1205,6 +1000,7 @@ html:has(> body.kk-theme) {
     filter: none;
 }
 
+/* .text-muted dipakai template pagination bawaan Laravel */
 .kk-theme .text-body-secondary,
 .kk-theme .text-muted {
     color: var(--kk-muted) !important;
@@ -1606,57 +1402,26 @@ html:has(> body.kk-theme) {
     transform: translateX(-50%);
 }
 
-.kk-cover-caption {
+/* Tiga biji kopi tertebar di pojok kiri atas sampul */
+.kk-cover-beans {
     position: absolute;
-    left: 0.875rem;
-    right: 0.875rem;
-    bottom: 0.75rem;
+    top: 1.25rem;
+    left: 1.25rem;
     z-index: 3;
-    display: flex;
-    justify-content: space-between;
+    width: 4.5rem;
+    height: 4rem;
+}
+
+.kk-cover-beans .kk-bean {
+    position: absolute;
+    width: 1.35rem;
+    height: 1.8rem;
     color: var(--kk-paper);
-    font-family: var(--kk-mono);
-    font-size: 0.625rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
 }
 
-/* Label kode pesanan menempel di gambar */
-.kk-cover-tag {
-    position: absolute;
-    top: 0.875rem;
-    left: 0.875rem;
-    z-index: 3;
-    padding: 0.5rem 0.625rem;
-    background: var(--kk-paper);
-    color: var(--kk-ink);
-    font-family: var(--kk-mono);
-    font-size: 0.6875rem;
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.kk-cover-tag strong {
-    display: block;
-    font-size: 1rem;
-    letter-spacing: 0.14em;
-}
-
-.kk-cover-tag .kk-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: #14532d;
-}
-
-.kk-cover-tag .kk-live::before {
-    content: "";
-    width: 0.4rem;
-    height: 0.4rem;
-    border-radius: 50%;
-    background: #22a052;
-}
+.kk-cover-beans .kk-bean:nth-child(1) { top: 0; left: 0; transform: rotate(-24deg); }
+.kk-cover-beans .kk-bean:nth-child(2) { top: 0.9rem; left: 1.7rem; transform: rotate(38deg); color: var(--kk-orange); }
+.kk-cover-beans .kk-bean:nth-child(3) { top: 2.2rem; left: 0.4rem; width: 1.1rem; height: 1.45rem; transform: rotate(102deg); }
 
 /* Lencana bundar oranye berputar */
 .kk-badge-spin {
@@ -1700,72 +1465,123 @@ html:has(> body.kk-theme) {
     .kk-badge-spin { width: 6rem; height: 6rem; }
 }
 
-/* Gelas es kopi susu (dipakai di beranda, login, daftar) */
-.kk-glass {
-    position: relative;
-    z-index: 2;
-    width: 9rem;
-    height: 13.5rem;
+/* Foto minuman (PNG transparan) berdiri di depan matahari: beranda, login, daftar */
+.kk-cover {
+    --kk-drink-h: 58%;
 }
 
-.kk-glass-straw {
+.kk-drink {
     position: absolute;
-    top: -2.75rem;
-    left: 56%;
-    width: 0.65rem;
-    height: 8rem;
-    background: var(--kk-paper);
-    transform: rotate(9deg);
-    transform-origin: bottom;
+    left: 50%;
+    bottom: 11%;
+    z-index: 2;
+    display: block;
+    height: var(--kk-drink-h);
+    transform: translateX(-50%);
 }
 
-.kk-glass-cup {
+.kk-drink img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    /* Sedikit diredam agar warnanya senada dengan palet poster, plus cahaya hangat dari matahari di belakang */
+    filter:
+        saturate(0.9)
+        contrast(1.05)
+        drop-shadow(0 0 0.6rem rgba(255, 90, 31, 0.28))
+        drop-shadow(0 0.75rem 1rem rgba(0, 0, 0, 0.55));
+}
+
+/* Bayangan kontak di bawah gelas */
+.kk-drink::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -0.5rem;
+    width: 130%;
+    height: 1.25rem;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+}
+
+/* Beranda: lima minuman dalam dua baris. Depan: matcha, kopi, coklat. Belakang: taro dan americano */
+.kk-drinks {
     position: absolute;
     inset: 0;
-    clip-path: polygon(0 0, 100% 0, 89% 100%, 11% 100%);
-    background:
-        linear-gradient(180deg,
-            rgba(255, 255, 255, 0.35) 0%,
-            rgba(255, 255, 255, 0.35) 11%,
-            #f6ecdd 11%,
-            #ecd8bd 38%,
-            #c08a5c 52%,
-            #8a5230 72%,
-            #5b321b 100%);
+    z-index: 2;
+    pointer-events: none;
 }
 
-.kk-glass-cup::before {
+.kk-drinks::before {
     content: "";
     position: absolute;
-    top: 6%;
-    bottom: 8%;
-    left: 11%;
-    width: 9%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.05));
+    left: 4%;
+    right: 4%;
+    bottom: calc(11% - 0.75rem);
+    height: 1.75rem;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
 }
 
-.kk-glass-cup::after {
-    content: "";
+.kk-drinks img {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 0.375rem;
-    background: rgba(255, 255, 255, 0.9);
+    bottom: 11%;
+    height: auto;
+    max-width: none;
+    filter:
+        brightness(var(--kk-dim, 1))
+        saturate(0.9)
+        contrast(1.05)
+        drop-shadow(0 0 0.6rem rgba(255, 90, 31, 0.28))
+        drop-shadow(0 0.75rem 1rem rgba(0, 0, 0, 0.55));
 }
 
-.kk-ice {
-    position: absolute;
-    width: 2.3rem;
-    height: 2.3rem;
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 0.375rem;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.15));
+/* Baris belakang */
+.kk-drinks .kk-drinks-taro {
+    left: 20%;
+    z-index: 1;
+    width: 22%;
+    bottom: 28%;
+    --kk-dim: 0.85;
 }
 
-.kk-ice-1 { top: 15%; left: 22%; transform: rotate(14deg); }
-.kk-ice-2 { top: 21%; left: 50%; transform: rotate(-10deg); }
-.kk-ice-3 { top: 36%; left: 34%; transform: rotate(26deg); opacity: 0.85; }
+.kk-drinks .kk-drinks-americano {
+    right: 13%;
+    z-index: 1;
+    width: 28%;
+    bottom: 40%;
+    --kk-dim: 0.85;
+}
+
+/* Baris depan */
+.kk-drinks .kk-drinks-matcha {
+    left: 3%;
+    z-index: 2;
+    width: 30%;
+    bottom: 12%;
+}
+
+.kk-drinks .kk-drinks-kopi {
+    left: 50%;
+    z-index: 3;
+    width: 36%;
+    transform: translateX(-50%);
+}
+
+.kk-drinks .kk-drinks-coklat {
+    right: 3%;
+    z-index: 2;
+    width: 27%;
+    bottom: 12%;
+}
+
+/* Stiker bulat pindah ke kanan atas supaya tidak menutupi gelas coklat */
+.kk-cover:has(.kk-drinks) .kk-badge-spin {
+    top: 0.875rem;
+    bottom: auto;
+}
 
 /* Baris bawah hero: "literally." + teks + tombol */
 .kk-hero-foot {
@@ -1793,15 +1609,96 @@ html:has(> body.kk-theme) {
     color: var(--kk-orange);
 }
 
+/* Matahari terbit di layar lebar: motif sampul diperbesar, duduk di garis horizon (.kk-hero-foot)
+   dan meluber ke tepi kiri layar. Muncul mulai 1400px karena di situ judul tidak lagi bertumpuk
+   dengan sampul gelap, sehingga judul bisa memakai tinta biasa (difference akan membuatnya biru di atas oranye). */
+.kk-hero-sun {
+    display: none;
+}
+
+@media (min-width: 1400px) {
+    .kk-hero-sun {
+        --kk-sun-r: clamp(16rem, 24vw, 27rem);
+        display: block;
+        position: absolute;
+        z-index: 0;
+        left: calc(-1 * var(--kk-sun-r) + 4rem);
+        bottom: calc(-1 * clamp(1.5rem, 3vw, 2.5rem));
+        width: calc(var(--kk-sun-r) * 2);
+        height: var(--kk-sun-r);
+        border-radius: var(--kk-sun-r) var(--kk-sun-r) 0 0;
+        background:
+            /* Irisan warna kertas, bukan tinta, agar huruf judul yang melintas tetap terbaca */
+            linear-gradient(180deg, transparent 0 48%, var(--kk-paper) 48% 51%, transparent 51% 62%, var(--kk-paper) 62% 66%, transparent 66% 76%, var(--kk-paper) 76% 82%, transparent 82% 100%),
+            var(--kk-orange);
+        pointer-events: none;
+    }
+
+    .kk-hero-title {
+        color: var(--kk-ink);
+        mix-blend-mode: normal;
+    }
+}
+
+/* Ilustrasi cangkir (public/images/ornaments/cup*.svg) di beberapa titik beranda */
+.kk-hero-cup {
+    position: absolute;
+    z-index: 1;
+    /* Ukuran mengikuti ukuran huruf judul agar pas di celah indentasi baris kedua (.kk-indent = 0.9em) */
+    font-size: clamp(4.75rem, 17vw, 15rem);
+    top: calc(clamp(1.5rem, 4vw, 2.5rem) + 0.9em);
+    left: 0.04em;
+    width: 0.72em;
+    height: 0.72em;
+    transform: rotate(-8deg);
+    pointer-events: none;
+}
+
+.kk-ticker-track .kk-ticker-cup {
+    flex: none;
+    width: 0.9em;
+    height: 0.9em;
+}
+
+.kk-board-cup {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.kk-quote-cup {
+    display: block;
+    width: clamp(6rem, 12vw, 9rem);
+    height: auto;
+    margin-top: 2.5rem;
+    transform: rotate(-6deg);
+}
+
+/* Titik setelah "literally" berupa biji kopi */
 .kk-hero-accent::after {
     content: "";
     display: inline-block;
-    width: 0.22em;
-    height: 0.22em;
+    width: 0.24em;
+    height: 0.32em;
     margin-left: 0.12em;
-    border-radius: 50%;
     background: var(--kk-orange);
-    vertical-align: 0.1em;
+    -webkit-mask: var(--kk-bean-mask) center / contain no-repeat;
+    mask: var(--kk-bean-mask) center / contain no-repeat;
+    vertical-align: 0.05em;
+}
+
+/* Ikon biji kopi: bentuknya dari mask, warnanya dari currentColor */
+.kk-theme {
+    --kk-bean-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cmask id='m'%3E%3Crect width='24' height='32' fill='white'/%3E%3Cpath d='M15 5C9 12 16 20 9 27' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'/%3E%3C/mask%3E%3Cellipse cx='12' cy='16' rx='10' ry='14.5' transform='rotate(18 12 16)' mask='url(%23m)'/%3E%3C/svg%3E");
+}
+
+.kk-bean {
+    display: inline-block;
+    flex: none;
+    width: 0.75em;
+    height: 1em;
+    background: currentColor;
+    -webkit-mask: var(--kk-bean-mask) center / contain no-repeat;
+    mask: var(--kk-bean-mask) center / contain no-repeat;
 }
 
 .kk-lead {
@@ -1879,9 +1776,136 @@ html:has(> body.kk-theme) {
     -webkit-text-stroke: 1.5px var(--kk-ink);
 }
 
-.kk-ticker-track span:nth-child(even) {
+.kk-ticker-track .kk-bean {
+    width: 0.4em;
+    height: 0.54em;
     color: var(--kk-orange);
-    font-size: 0.6em;
+}
+
+/* ---------- Papan menu ala dinding kedai ---------- */
+.kk-board {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--kk-ink);
+    color: var(--kk-paper);
+    /* Bingkai ganda seperti papan tulis berbingkai */
+    box-shadow: inset 0 0 0 0.5rem var(--kk-ink), inset 0 0 0 calc(0.5rem + 1px) rgba(243, 240, 234, 0.35);
+}
+
+.kk-board-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding: 0.5rem 0.5rem 1rem;
+    border-bottom: 1px dashed rgba(243, 240, 234, 0.35);
+    font-family: var(--kk-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(243, 240, 234, 0.7);
+}
+
+@media (max-width: 575.98px) {
+    .kk-board-top { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+    .kk-board-top .kk-board-cup { display: none; }
+}
+
+.kk-board-cols {
+    padding: 0 0.5rem;
+    columns: 1;
+    column-gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .kk-board-cols { columns: 2; }
+}
+
+@media (min-width: 1200px) {
+    .kk-board-cols { columns: 3; }
+}
+
+.kk-board-group {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+}
+
+.kk-board-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    font-family: var(--kk-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--kk-orange);
+}
+
+.kk-board-group h3 .kk-bean {
+    width: 0.55em;
+    height: 0.72em;
+}
+
+.kk-board-group ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kk-board-group li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+}
+
+.kk-board-name {
+    font-weight: 500;
+}
+
+/* Titik-titik penghubung nama dan harga */
+.kk-board-dots {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted rgba(243, 240, 234, 0.3);
+    transform: translateY(-0.25em);
+}
+
+.kk-board-price {
+    font-family: var(--kk-mono);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---------- Noda bekas gelas di kertas ---------- */
+.kk-has-stain {
+    position: relative;
+    isolation: isolate;
+}
+
+.kk-has-stain::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: clamp(1rem, 4vw, 3rem);
+    right: -3rem;
+    width: clamp(9rem, 22vw, 15rem);
+    aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='3' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Cg filter='url(%23r)' fill='none' stroke='%237a4a28'%3E%3Ccircle cx='100' cy='100' r='76' stroke-width='5' stroke-opacity='.2'/%3E%3Ccircle cx='100' cy='100' r='70' stroke-width='1.5' stroke-opacity='.12'/%3E%3Cpath d='M38 128a70 70 0 0 1 20-86' stroke-width='9' stroke-opacity='.08' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='100' cy='100' r='74' fill='%237a4a28' fill-opacity='.025'/%3E%3C/svg%3E") center / contain no-repeat;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.kk-stain-left::before {
+    top: auto;
+    right: auto;
+    bottom: -2rem;
+    left: -3rem;
+    transform: rotate(140deg);
 }
 
 /* Kepala seksi: (02) JUDUL ------ tautan */
@@ -2163,63 +2187,6 @@ html:has(> body.kk-theme) {
     text-transform: uppercase;
 }
 
-/* Cara pesan: angka raksasa bergaris luar */
-.kk-steps-home {
-    display: grid;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: step;
-}
-
-@media (min-width: 768px) {
-    .kk-steps-home {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-    }
-
-    .kk-steps-home li + li {
-        padding-left: 1.5rem;
-        border-left: 1px solid var(--kk-ink);
-    }
-
-    .kk-steps-home li {
-        padding-right: 1.5rem;
-    }
-}
-
-.kk-steps-home li {
-    counter-increment: step;
-}
-
-.kk-steps-home li::before {
-    content: "0" counter(step);
-    display: block;
-    margin-bottom: 1rem;
-    font-family: var(--kk-display);
-    font-size: clamp(5rem, 10vw, 8rem);
-    line-height: 0.85;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--kk-ink);
-    transition: color 0.3s ease;
-}
-
-.kk-steps-home li:hover::before {
-    color: var(--kk-orange);
-}
-
-.kk-steps-home h3 {
-    font-size: 1.125rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.kk-steps-home p {
-    margin: 0;
-    color: var(--kk-muted);
-}
-
 /* Ajakan penutup: blok oranye selebar layar */
 /* Selebar layar; isinya memakai .container agar sejajar dengan konten lain.
    Margin bawah negatif = menutup jarak bawah <main>, sehingga blok oranye menempel ke footer. */
@@ -2254,10 +2221,94 @@ html:has(> body.kk-theme) {
     font-weight: 500;
 }
 
+/* Struk kasir: kertas dengan pinggiran bergerigi atas-bawah */
+.kk-receipt-wrap {
+    justify-self: start;
+    width: min(100%, 21rem);
+    filter: drop-shadow(0 0.75rem 1.25rem rgba(20, 17, 16, 0.3));
+    transform: rotate(2.5deg);
+}
+
+@media (min-width: 992px) {
+    .kk-receipt-wrap { justify-self: end; }
+}
+
+.kk-receipt {
+    padding: 1.75rem 1.5rem 1.5rem;
+    background: var(--kk-paper);
+    color: var(--kk-ink);
+    font-family: var(--kk-mono);
+    font-size: 0.8125rem;
+    -webkit-mask:
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x,
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x;
+    mask:
+        conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x,
+        conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x;
+}
+
+.kk-receipt-head {
+    display: grid;
+    gap: 0.125rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px dashed var(--kk-ink);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.kk-receipt-head strong {
+    font-family: var(--kk-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+}
+
+.kk-receipt-head span {
+    font-size: 0.6875rem;
+    color: var(--kk-muted);
+}
+
+.kk-receipt-lines {
+    margin: 0;
+    padding: 0.875rem 0;
+    border-bottom: 1px dashed var(--kk-ink);
+    list-style: none;
+}
+
+.kk-receipt-lines li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.125rem 0;
+}
+
+.kk-receipt-code {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0.875rem 0 1.125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.kk-receipt-code strong {
+    font-size: 1.375rem;
+    letter-spacing: 0.15em;
+}
+
+.kk-receipt-thanks {
+    margin: 0.875rem 0 0;
+    font-size: 0.6875rem;
+    text-align: center;
+    color: var(--kk-muted);
+}
+
 .kk-cta .btn {
     --bs-btn-hover-color: var(--kk-ink);
-    --bs-btn-hover-bg: var(--kk-paper);
-    --bs-btn-hover-border-color: var(--kk-paper);
+    --bs-btn-hover-bg: var(--kk-orange);
+    --bs-btn-hover-border-color: var(--kk-ink);
 }
 
 /* Footer menempel ke blok oranye di beranda */
@@ -2341,9 +2392,12 @@ html:has(> body.kk-theme) {
     width: 52%;
 }
 
-.kk-auth-art .kk-glass {
-    transform: scale(0.72);
-    transform-origin: bottom center;
+.kk-auth-art .kk-cover {
+    --kk-drink-h: 66%;
+}
+
+.kk-auth-art .kk-drink {
+    bottom: 12%;
 }
 
 /* Daftar keuntungan di halaman daftar */
@@ -2439,7 +2493,8 @@ html:has(> body.kk-theme) {
 }
 
 /* Kotak persetujuan privasi */
-.kk-consent {
+/* .form-check.kk-consent menyamai spesifisitas .form-check:not(.form-switch) agar padding kiri tidak tertimpa. */
+.form-check.kk-consent {
     padding: 0.875rem 1rem 0.875rem 2.75rem;
     border: 1px solid var(--kk-ink);
     background: var(--kk-paper);
@@ -2468,17 +2523,6 @@ html:has(> body.kk-theme) {
         animation: kk-fade 0.9s 0.45s ease both;
     }
 
-    .kk-glass {
-        animation: kk-float 6s ease-in-out infinite;
-    }
-
-    .kk-ice {
-        animation: kk-bob 4s ease-in-out infinite;
-    }
-
-    .kk-ice-2 { animation-delay: -1.3s; }
-    .kk-ice-3 { animation-delay: -2.6s; }
-
     .kk-badge-spin svg {
         animation: kk-spin 20s linear infinite;
     }
@@ -2496,16 +2540,6 @@ html:has(> body.kk-theme) {
 @keyframes kk-fade {
     from { opacity: 0; translate: 0 16px; }
     to { opacity: 1; translate: 0 0; }
-}
-
-@keyframes kk-float {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -8px; }
-}
-
-@keyframes kk-bob {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -5px; }
 }
 
 @keyframes kk-spin {

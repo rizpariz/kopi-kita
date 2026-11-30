@@ -15,15 +15,9 @@
 
                 <div class="kk-auth-art">
                     <div class="kk-cover">
-                        <div class="kk-glass">
-                            <span class="kk-glass-straw"></span>
-                            <span class="kk-glass-cup">
-                                <span class="kk-ice kk-ice-1"></span>
-                                <span class="kk-ice kk-ice-2"></span>
-                                <span class="kk-ice kk-ice-3"></span>
-                            </span>
-                        </div>
-                        <span class="kk-cover-caption"><span>Gbr. 02</span><span>Pesan dulu, ambil tanpa antre</span></span>
+                        <span class="kk-drink">
+                            <img src="{{ asset('images/drinks/kopi.png') }}" alt="" width="184" height="272" decoding="async">
+                        </span>
                     </div>
                 </div>
             </aside>
